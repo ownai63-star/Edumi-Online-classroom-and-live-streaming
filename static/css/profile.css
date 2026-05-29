@@ -1,0 +1,402 @@
+:root {
+    --p-bg: #f3f4f6;
+    --p-card-bg: rgba(255, 255, 255, 0.9);
+    --p-primary: #6366f1;
+    --p-primary-light: #eef2ff;
+    --p-primary-dark: #4f46e5;
+    --p-accent: #8b5cf6;
+    --p-text-main: #1e293b;
+    --p-text-muted: #64748b;
+    --p-border: rgba(226, 232, 240, 0.8);
+    --p-radius: 1.25rem;
+    --p-radius-sm: 0.75rem;
+    --p-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    --p-shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.profile-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    font-family: 'Inter', sans-serif;
+    color: var(--p-text-main);
+    background: var(--p-bg);
+    min-height: 100vh;
+}
+
+/* Header & Banner */
+.profile-hero {
+    position: relative;
+    background: var(--p-card-bg);
+    border-radius: var(--p-radius);
+    overflow: hidden;
+    margin-bottom: 2rem;
+    box-shadow: var(--p-shadow);
+    border: 1px solid var(--p-border);
+}
+
+.profile-banner {
+    height: 200px;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+.profile-banner::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(to top, rgba(0,0,0,0.4), transparent);
+}
+
+.profile-hero-content {
+    padding: 0 2rem 2rem;
+    display: flex;
+    align-items: flex-end;
+    gap: 2rem;
+    margin-top: -4rem;
+    position: relative;
+    z-index: 2;
+}
+
+.profile-avatar-wrap {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    flex-shrink: 0;
+}
+
+.profile-avatar-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 4px solid var(--p-card-bg);
+    object-fit: cover;
+    background: var(--p-card-bg);
+    box-shadow: var(--p-shadow-lg);
+}
+
+.avatar-edit-btn {
+    position: absolute;
+    bottom: 0.5rem;
+    right: 0.5rem;
+    width: 40px;
+    height: 40px;
+    background: var(--p-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid var(--p-card-bg);
+    cursor: pointer;
+    color: white;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--p-shadow);
+}
+
+.avatar-edit-btn:hover {
+    transform: scale(1.1);
+    background: var(--p-primary-dark);
+}
+
+.profile-identity {
+    padding-bottom: 0.5rem;
+    flex: 1;
+}
+
+.profile-name-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.25rem;
+}
+
+.profile-name-row h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--p-text-main);
+    margin: 0;
+    letter-spacing: -0.025em;
+}
+
+.profile-handle {
+    font-size: 1.125rem;
+    color: var(--p-text-muted);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+}
+
+.profile-badges {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.p-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0.875rem;
+    border-radius: 9999px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.p-badge-role { background: var(--p-primary-light); color: var(--p-primary); }
+.p-badge-verified { background: #dcfce7; color: #166534; }
+.p-badge-admin { background: #fee2e2; color: #991b1b; }
+
+/* Grid Layout */
+.profile-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr 340px;
+    gap: 2rem;
+}
+
+.profile-card {
+    background: var(--p-card-bg);
+    border-radius: var(--p-radius);
+    padding: 1.5rem;
+    box-shadow: var(--p-shadow);
+    border: 1px solid var(--p-border);
+    margin-bottom: 1.5rem;
+}
+
+.card-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--p-text-main);
+}
+
+.card-title svg {
+    color: var(--p-primary);
+    width: 20px;
+    height: 20px;
+}
+
+/* Sidebar Info List */
+.info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.info-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 0.75rem;
+    background: var(--p-primary-light);
+    color: var(--p-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.info-content .label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--p-text-muted);
+    text-transform: uppercase;
+    margin-bottom: 0.125rem;
+}
+
+.info-content .value {
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+/* Academic Card (Student ID Style) */
+.academic-card {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: white;
+    border: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.academic-card::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 100px;
+    height: 100px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+}
+
+.academic-card .card-title, 
+.academic-card .info-content .label,
+.academic-card .info-content .value {
+    color: white;
+}
+
+.academic-card .card-title svg { color: white; }
+.academic-card .info-icon { background: rgba(255,255,255,0.2); color: white; }
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.stat-box {
+    background: var(--p-primary-light);
+    padding: 1.25rem;
+    border-radius: 1rem;
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--p-primary);
+    margin-bottom: 0.25rem;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--p-text-muted);
+    text-transform: uppercase;
+}
+
+/* Forms & Editing */
+.editable-input, .editable-textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--p-border);
+    border-radius: var(--p-radius-sm);
+    font-size: 0.9375rem;
+    transition: border-color 0.2s;
+    background: #fdfdfd;
+}
+
+.editable-input:focus, .editable-textarea:focus {
+    outline: none;
+    border-color: var(--p-primary);
+    background: white;
+}
+
+.btn-primary {
+    background: var(--p-primary);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--p-radius-sm);
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary:hover {
+    background: var(--p-primary-dark);
+    transform: translateY(-1px);
+    box-shadow: var(--p-shadow);
+}
+
+.btn-primary.has-changes {
+    animation: pulse-border 2s infinite;
+}
+
+@keyframes pulse-border {
+    0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(79, 70, 229, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .profile-grid {
+        grid-template-columns: 1fr 1.5fr;
+    }
+    .profile-sidebar-right {
+        grid-column: span 2;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+    .profile-sidebar-right {
+        grid-template-columns: 1fr;
+    }
+    .profile-hero-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding-bottom: 1.5rem;
+    }
+    .profile-name-row {
+        justify-content: center;
+    }
+    .profile-badges {
+        justify-content: center;
+    }
+}
+
+/* Avatar Modal Enhancements */
+.avatar-modal-content {
+    background: white;
+    border-radius: 1.5rem;
+    box-shadow: var(--p-shadow-lg);
+    border: none;
+}
+
+.modal-tab-btn {
+    padding: 1rem;
+    font-weight: 600;
+    color: var(--p-text-muted);
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+.modal-tab-btn.active {
+    color: var(--p-primary);
+    border-bottom-color: var(--p-primary);
+}
+
+.avatar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 1rem;
+}
+
+.avatar-option {
+    border: 3px solid transparent;
+    border-radius: 1rem;
+    overflow: hidden;
+    transition: all 0.2s;
+}
+
+.avatar-option:hover {
+    transform: scale(1.05);
+}
+
+.avatar-option.selected {
+    border-color: var(--p-primary);
+}
